@@ -41,70 +41,71 @@ export default function LaunchpadPage() {
 
   return (
     <DashboardLayout>
-      <div className="max-w-4xl mx-auto">
-        {/* Page Header */}
-        <div className="mb-8">
-          <h2 className="text-3xl font-bold text-slate-900 mb-3 tracking-tight">Generate Campaign</h2>
-          <p className="text-slate-600 text-lg">
-            Define your ICP and generate personalized multichannel outreach in under 3 minutes
+      <div className="max-w-2xl">
+        {/* Clean Header */}
+        <div className="mb-12">
+          <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 mb-2">
+            Generate Campaign
+          </h1>
+          <p className="text-sm text-neutral-600">
+            Define your ideal customer profile to generate personalized outreach messages
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-200/60 p-10">
+        {/* Clean Form */}
+        <form onSubmit={handleSubmit} className="space-y-8">
+          {/* Industry */}
+          <div>
+            <label className="block text-sm font-medium text-neutral-900 mb-2">
+              Industry
+            </label>
+            <select
+              required
+              value={formData.industry}
+              onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
+              className="w-full px-3 py-2 bg-white border border-neutral-300 rounded-lg text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900 focus:border-transparent transition-shadow"
+            >
+              <option value="">Select industry</option>
+              <option value="saas">B2B SaaS</option>
+              <option value="agency">Agency & Consulting</option>
+              <option value="software">Software & Technology</option>
+              <option value="marketing">Marketing Services</option>
+            </select>
+          </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Industry */}
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-2.5">
-                Industry <span className="text-rose-500">*</span>
-              </label>
-              <select
-                required
-                value={formData.industry}
-                onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
-                className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-slate-900 font-medium shadow-sm hover:border-slate-400"
-              >
-                <option value="">Select industry...</option>
-                <option value="saas">B2B SaaS</option>
-                <option value="agency">Agency & Consulting</option>
-                <option value="software">Software & Tech</option>
-                <option value="marketing">Marketing Services</option>
-              </select>
-            </div>
+          {/* Target Persona */}
+          <div>
+            <label className="block text-sm font-medium text-neutral-900 mb-2">
+              Target Persona
+            </label>
+            <input
+              type="text"
+              required
+              placeholder="Head of Growth, VP Sales, CRO"
+              value={formData.persona}
+              onChange={(e) => setFormData({ ...formData, persona: e.target.value })}
+              className="w-full px-3 py-2 bg-white border border-neutral-300 rounded-lg text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900 focus:border-transparent transition-shadow"
+            />
+          </div>
 
-            {/* Persona */}
+          {/* Two column layout for Region and Count */}
+          <div className="grid grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-2.5">
-                Target Persona <span className="text-rose-500">*</span>
-              </label>
-              <input
-                type="text"
-                required
-                placeholder="e.g., Head of Growth, VP of Sales, CRO"
-                value={formData.persona}
-                onChange={(e) => setFormData({ ...formData, persona: e.target.value })}
-                className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-slate-400 text-slate-900 shadow-sm hover:border-slate-400"
-              />
-            </div>
-
-            {/* Region */}
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-2.5">
+              <label className="block text-sm font-medium text-neutral-900 mb-2">
                 Region
               </label>
               <input
                 type="text"
-                placeholder="e.g., United States, Europe, Global"
+                placeholder="United States"
                 value={formData.region}
                 onChange={(e) => setFormData({ ...formData, region: e.target.value })}
-                className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-slate-400 text-slate-900 shadow-sm hover:border-slate-400"
+                className="w-full px-3 py-2 bg-white border border-neutral-300 rounded-lg text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900 focus:border-transparent transition-shadow"
               />
             </div>
 
-            {/* Output Count */}
             <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-2.5">
-                Number of Leads
+              <label className="block text-sm font-medium text-neutral-900 mb-2">
+                Lead Count
               </label>
               <input
                 type="number"
@@ -112,122 +113,85 @@ export default function LaunchpadPage() {
                 max="50"
                 value={formData.count}
                 onChange={(e) => setFormData({ ...formData, count: parseInt(e.target.value) })}
-                className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-slate-900 shadow-sm hover:border-slate-400"
+                className="w-full px-3 py-2 bg-white border border-neutral-300 rounded-lg text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900 focus:border-transparent transition-shadow"
               />
             </div>
-
-            {/* Tone of Voice */}
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-2.5">
-                Tone of Voice <span className="text-slate-400 font-normal">(Optional)</span>
-              </label>
-              <textarea
-                rows={4}
-                placeholder="Paste a sample email to match your founder's tone..."
-                value={formData.tone}
-                onChange={(e) => setFormData({ ...formData, tone: e.target.value })}
-                className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-slate-400 text-slate-900 shadow-sm hover:border-slate-400 resize-none"
-              />
-              <p className="text-xs text-slate-500 mt-2 flex items-center gap-1.5">
-                <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-                </svg>
-                AI will analyze and match this writing style
-              </p>
-            </div>
-
-            {/* Mode Toggle */}
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-3">
-                Generation Mode
-              </label>
-              <div className="grid grid-cols-2 gap-4">
-                <label className="relative cursor-pointer">
-                  <input
-                    type="radio"
-                    value="cached"
-                    checked={formData.mode === 'cached'}
-                    onChange={(e) => setFormData({ ...formData, mode: 'cached' })}
-                    className="peer sr-only"
-                  />
-                  <div className="px-5 py-4 border-2 border-slate-300 rounded-xl peer-checked:border-blue-500 peer-checked:bg-blue-50 transition-all hover:border-slate-400 peer-checked:shadow-md">
-                    <div className="flex items-start gap-3">
-                      <div className="flex-shrink-0 mt-0.5">
-                        <div className="w-5 h-5 rounded-full border-2 border-slate-400 peer-checked:border-blue-500 peer-checked:bg-blue-500 flex items-center justify-center">
-                          <div className="w-2 h-2 bg-white rounded-full opacity-0 peer-checked:opacity-100"></div>
-                        </div>
-                      </div>
-                      <div>
-                        <div className="font-semibold text-slate-900 mb-1">Cached <span className="text-xs text-emerald-600 font-medium ml-1.5">⚡ Fast</span></div>
-                        <div className="text-xs text-slate-600">~3 minutes • Pre-verified data</div>
-                      </div>
-                    </div>
-                  </div>
-                </label>
-                <label className="relative cursor-pointer">
-                  <input
-                    type="radio"
-                    value="live"
-                    checked={formData.mode === 'live'}
-                    onChange={(e) => setFormData({ ...formData, mode: 'live' })}
-                    className="peer sr-only"
-                  />
-                  <div className="px-5 py-4 border-2 border-slate-300 rounded-xl peer-checked:border-blue-500 peer-checked:bg-blue-50 transition-all hover:border-slate-400 peer-checked:shadow-md">
-                    <div className="flex items-start gap-3">
-                      <div className="flex-shrink-0 mt-0.5">
-                        <div className="w-5 h-5 rounded-full border-2 border-slate-400 peer-checked:border-blue-500 peer-checked:bg-blue-500 flex items-center justify-center">
-                          <div className="w-2 h-2 bg-white rounded-full opacity-0 peer-checked:opacity-100"></div>
-                        </div>
-                      </div>
-                      <div>
-                        <div className="font-semibold text-slate-900 mb-1">Live <span className="text-xs text-amber-600 font-medium ml-1.5">🔄 Real-time</span></div>
-                        <div className="text-xs text-slate-600">~5 minutes • API calls for 1-2 leads</div>
-                      </div>
-                    </div>
-                  </div>
-                </label>
-              </div>
-            </div>
-
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={isGenerating}
-              className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold py-4 px-8 rounded-xl hover:from-blue-700 hover:to-indigo-700 disabled:from-slate-400 disabled:to-slate-400 disabled:cursor-not-allowed transition-all shadow-lg shadow-blue-600/30 hover:shadow-xl hover:shadow-blue-600/40 disabled:shadow-none transform hover:-translate-y-0.5 active:translate-y-0"
-            >
-              {isGenerating ? (
-                <span className="flex items-center justify-center gap-3">
-                  <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
-                  <span>Generating Campaign...</span>
-                </span>
-              ) : (
-                <span className="flex items-center justify-center gap-2.5">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
-                  <span>Generate Leads + Outreach Pack</span>
-                </span>
-              )}
-            </button>
-          </form>
-        </div>
-
-        {/* Quick Stats */}
-        <div className="mt-10 grid grid-cols-3 gap-5">
-          <div className="bg-gradient-to-br from-white to-blue-50/50 rounded-2xl shadow-md shadow-slate-200/50 border border-slate-200/60 p-6 text-center hover:shadow-lg transition-shadow">
-            <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-1.5">&lt; 3 min</div>
-            <div className="text-sm font-medium text-slate-600">Generation Time</div>
           </div>
-          <div className="bg-gradient-to-br from-white to-indigo-50/50 rounded-2xl shadow-md shadow-slate-200/50 border border-slate-200/60 p-6 text-center hover:shadow-lg transition-shadow">
-            <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-1.5">3 variants</div>
-            <div className="text-sm font-medium text-slate-600">Per Lead</div>
+
+          {/* Tone - Optional */}
+          <div>
+            <label className="block text-sm font-medium text-neutral-900 mb-2">
+              Writing Style <span className="text-neutral-500 font-normal">(Optional)</span>
+            </label>
+            <textarea
+              rows={3}
+              placeholder="Paste a sample message to match your tone..."
+              value={formData.tone}
+              onChange={(e) => setFormData({ ...formData, tone: e.target.value })}
+              className="w-full px-3 py-2 bg-white border border-neutral-300 rounded-lg text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900 focus:border-transparent transition-shadow resize-none"
+            />
           </div>
-          <div className="bg-gradient-to-br from-white to-emerald-50/50 rounded-2xl shadow-md shadow-slate-200/50 border border-slate-200/60 p-6 text-center hover:shadow-lg transition-shadow">
-            <div className="text-3xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent mb-1.5">90%+</div>
-            <div className="text-sm font-medium text-slate-600">Quality Score</div>
+
+          {/* Mode Toggle - Minimal Radio */}
+          <div>
+            <label className="block text-sm font-medium text-neutral-900 mb-3">
+              Data Source
+            </label>
+            <div className="grid grid-cols-2 gap-3">
+              <label className="relative cursor-pointer">
+                <input
+                  type="radio"
+                  value="cached"
+                  checked={formData.mode === 'cached'}
+                  onChange={(e) => setFormData({ ...formData, mode: 'cached' })}
+                  className="peer sr-only"
+                />
+                <div className="px-4 py-3 border border-neutral-300 rounded-lg peer-checked:border-neutral-900 peer-checked:bg-neutral-50 transition-all">
+                  <div className="text-sm font-medium text-neutral-900 mb-0.5">Cached</div>
+                  <div className="text-xs text-neutral-500">Pre-verified sample data</div>
+                </div>
+              </label>
+              <label className="relative cursor-pointer">
+                <input
+                  type="radio"
+                  value="live"
+                  checked={formData.mode === 'live'}
+                  onChange={(e) => setFormData({ ...formData, mode: 'live' })}
+                  className="peer sr-only"
+                />
+                <div className="px-4 py-3 border border-neutral-300 rounded-lg peer-checked:border-neutral-900 peer-checked:bg-neutral-50 transition-all">
+                  <div className="text-sm font-medium text-neutral-900 mb-0.5">Live</div>
+                  <div className="text-xs text-neutral-500">Real-time API enrichment</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          {/* Submit Button - Clean Black */}
+          <button
+            type="submit"
+            disabled={isGenerating}
+            className="w-full bg-neutral-900 text-white text-sm font-medium py-2.5 px-4 rounded-lg hover:bg-neutral-800 disabled:bg-neutral-300 disabled:cursor-not-allowed transition-colors"
+          >
+            {isGenerating ? 'Generating...' : 'Generate Campaign'}
+          </button>
+        </form>
+
+        {/* Minimal Stats */}
+        <div className="mt-16 pt-8 border-t border-neutral-200">
+          <div className="grid grid-cols-3 gap-8 text-center">
+            <div>
+              <div className="text-2xl font-semibold text-neutral-900 mb-1">&lt;3min</div>
+              <div className="text-xs text-neutral-500">Generation</div>
+            </div>
+            <div>
+              <div className="text-2xl font-semibold text-neutral-900 mb-1">3x</div>
+              <div className="text-xs text-neutral-500">Variants</div>
+            </div>
+            <div>
+              <div className="text-2xl font-semibold text-neutral-900 mb-1">90%+</div>
+              <div className="text-xs text-neutral-500">Quality</div>
+            </div>
           </div>
         </div>
       </div>
