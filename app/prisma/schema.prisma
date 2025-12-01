@@ -1,0 +1,78 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Company {
+  id              String   @id @default(cuid())
+  name            String
+  domain          String   @unique
+  size            String?
+  revenueRange    String?
+  techStack       String?  // JSON string
+  signals         String?  // JSON string
+  websiteSummary  String?
+  verifiedAt      DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  leads           Lead[]
+}
+
+model Lead {
+  id              String   @id @default(cuid())
+  companyId       String
+  name            String
+  role            String
+  linkedinUrl     String?
+  email           String?
+  emailStatus     String?
+  personaTags     String?  // JSON string
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  company         Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  messages        Message[]
+  events          Event[]
+}
+
+model Message {
+  id              String   @id @default(cuid())
+  leadId          String
+  channel         String   // email | linkedin
+  variant         Int      // 1, 2, or 3
+  text            String
+  qualityScore    Int?
+  checks          String?  // JSON string
+  toneProfile     String?
+  createdAt       DateTime @default(now())
+  
+  lead            Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+}
+
+model Event {
+  id              String   @id @default(cuid())
+  leadId          String
+  type            String   // email | li | followup | reply | meeting
+  scheduledAt     DateTime?
+  status          String?
+  source          String   // demo | live
+  createdAt       DateTime @default(now())
+  
+  lead            Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+}
+
+model Run {
+  id              String   @id @default(cuid())
+  params          String   // JSON string: industry, persona, region, count, tone
+  mode            String   // cached | live
+  stepStatuses    String?  // JSON string
+  startedAt       DateTime @default(now())
+  finishedAt      DateTime?
+}
