@@ -5,11 +5,8 @@ import { usePathname } from 'next/navigation'
 
 const tabs = [
   { name: 'Generate', href: '/' },
-  { name: 'Workflow', href: '/feed' },
   { name: 'Leads', href: '/leads' },
-  { name: 'Calendar', href: '/calendar' },
-  { name: 'Export', href: '/export' },
-  { name: 'Analytics', href: '/roi' },
+  { name: 'ROI', href: '/roi' },
 ]
 
 export default function DashboardLayout({

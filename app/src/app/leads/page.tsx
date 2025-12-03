@@ -59,6 +59,51 @@ export default function LeadsPage() {
     }
   }
 
+  const exportToCSV = () => {
+    const csvRows = []
+    
+    // Headers
+    csvRows.push([
+      'Lead Name',
+      'Role',
+      'Email',
+      'LinkedIn',
+      'Company',
+      'Company Size',
+      'Channel',
+      'Variant',
+      'Quality Score',
+      'Message'
+    ].join(','))
+    
+    // Data
+    leads.forEach(lead => {
+      lead.messages.forEach(message => {
+        csvRows.push([
+          `"${lead.name}"`,
+          `"${lead.role}"`,
+          lead.email || '',
+          lead.linkedinUrl || '',
+          `"${lead.company.name}"`,
+          lead.company.size || '',
+          message.channel,
+          message.variant,
+          message.qualityScore || '',
+          `"${message.text.replace(/"/g, '""')}"`
+        ].join(','))
+      })
+    })
+    
+    const csvContent = csvRows.join('\n')
+    const blob = new Blob([csvContent], { type: 'text/csv' })
+    const url = window.URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `leads-export-${new Date().toISOString().split('T')[0]}.csv`
+    a.click()
+    window.URL.revokeObjectURL(url)
+  }
+
   return (
     <DashboardLayout>
       <div className="max-w-7xl">
@@ -72,7 +117,10 @@ export default function LeadsPage() {
               {leads.length} prospects with personalized outreach
             </p>
           </div>
-          <button className="bg-neutral-900 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-neutral-800 transition-colors">
+          <button className="bg-neutral-900 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-neutral-800 transition-colors"
+            onClick={exportToCSV}
+            disabled={leads.length === 0}
+          >
             Export CSV
           </button>
         </div>
