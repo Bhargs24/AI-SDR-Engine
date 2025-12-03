@@ -28,7 +28,6 @@ export default function LaunchpadPage() {
 
       if (response.ok) {
         const data = await response.json()
-        console.log('Campaign generated:', data)
         // Redirect to feed page to show progress
         window.location.href = '/feed?runId=' + data.runId
       }

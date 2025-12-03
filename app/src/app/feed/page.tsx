@@ -156,25 +156,31 @@ export default function FeedPage() {
           {/* Completion Summary */}
           {isComplete && (
             <div className="mt-6 pt-6 border-t border-neutral-200">
-              <div className="flex items-center justify-between text-sm">
+              <div className="flex items-center gap-2 mb-3">
+                <svg className="w-5 h-5 text-neutral-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                </svg>
+                <span className="text-sm font-medium text-neutral-900">Campaign Complete</span>
+              </div>
+              <div className="flex items-center justify-between text-sm mb-4">
                 <div>
-                  <span className="font-medium text-neutral-900">
+                  <span className="font-semibold text-neutral-900 text-lg">
                     {events.find(e => e.type === 'run_complete')?.metadata?.totalMessages || 0}
                   </span>
-                  <span className="text-neutral-500 ml-1">messages generated</span>
+                  <span className="text-neutral-500 ml-1">personalized messages generated</span>
                 </div>
                 {totalDuration && (
                   <div className="text-neutral-500">
-                    Completed in {totalDuration}s
+                    in {totalDuration}s
                   </div>
                 )}
               </div>
               <div className="mt-4">
                 <a
                   href="/leads"
-                  className="inline-block bg-neutral-900 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-neutral-800 transition-colors"
+                  className="inline-block bg-neutral-900 text-white text-sm font-medium py-2.5 px-5 rounded-lg hover:bg-neutral-800 transition-colors"
                 >
-                  View Leads
+                  View Leads →
                 </a>
               </div>
             </div>
