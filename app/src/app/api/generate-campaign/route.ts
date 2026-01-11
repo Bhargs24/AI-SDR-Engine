@@ -69,7 +69,7 @@ async function processCampaign(
     await createEvent(runId, 'step_start', 'lead_fetch', 'Fetching leads...')
     await updateStepStatus(runId, 'leadFetch', 'in_progress')
 
-    let leads: any[] = []
+    let leads: Array<Record<string, string | string[]>> = []
     
     if (params.mode === 'cached') {
       // Load from pre-seeded CSV data
@@ -264,7 +264,7 @@ async function createEvent(
   type: string,
   source: string,
   message: string,
-  metadata?: any
+  metadata?: Record<string, unknown>
 ) {
   await prisma.event.create({
     data: {

@@ -56,7 +56,7 @@ export async function generatePersonalizedMessages(
 
   // Generate 3 LinkedIn variants
   for (let variant = 1; variant <= 3; variant++) {
-    const linkedinPrompt = buildLinkedInPrompt(input, variant)
+    const linkedinPrompt = buildLinkedInPrompt(input)
     const linkedinText = await callOpenAI(linkedinPrompt, 280)
     
     results.push({
@@ -102,7 +102,7 @@ Subject: [subject line]
 [email body]`
 }
 
-function buildLinkedInPrompt(input: PersonalizationInput, variant: number): string {
+function buildLinkedInPrompt(input: PersonalizationInput): string {
   const toneInstruction = input.toneProfile 
     ? `Match this tone: ${input.toneProfile}`
     : 'Use a friendly, professional tone'

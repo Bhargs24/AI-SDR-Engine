@@ -17,7 +17,7 @@ export async function loadSeedData(vertical: string): Promise<Lead[]> {
   try {
     const fileContent = fs.readFileSync(filePath, 'utf-8')
     const lines = fileContent.split('\n').filter(line => line.trim())
-    const headers = lines[0].split(',')
+    // Skip header line
     
     const leads: Lead[] = []
 

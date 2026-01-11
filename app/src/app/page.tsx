@@ -142,7 +142,7 @@ export default function LaunchpadPage() {
                   type="radio"
                   value="cached"
                   checked={formData.mode === 'cached'}
-                  onChange={(e) => setFormData({ ...formData, mode: 'cached' })}
+                  onChange={() => setFormData({ ...formData, mode: 'cached' })}
                   className="peer sr-only"
                 />
                 <div className="px-4 py-3 border border-neutral-300 rounded-lg peer-checked:border-neutral-900 peer-checked:bg-neutral-50 transition-all">
@@ -155,7 +155,7 @@ export default function LaunchpadPage() {
                   type="radio"
                   value="live"
                   checked={formData.mode === 'live'}
-                  onChange={(e) => setFormData({ ...formData, mode: 'live' })}
+                  onChange={() => setFormData({ ...formData, mode: 'live' })}
                   className="peer sr-only"
                 />
                 <div className="px-4 py-3 border border-neutral-300 rounded-lg peer-checked:border-neutral-900 peer-checked:bg-neutral-50 transition-all">

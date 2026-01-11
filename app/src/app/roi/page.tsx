@@ -50,12 +50,12 @@ export default function ROIPage() {
         <div className="max-w-2xl">
           <div className="text-center py-12 border border-neutral-200 rounded-lg">
             <p className="text-sm text-neutral-500 mb-4">Generate a campaign to see ROI metrics</p>
-            <a
-              href="/"
+            <button
+              onClick={() => window.location.href = '/'}
               className="inline-block bg-neutral-900 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-neutral-800 transition-colors"
             >
               Generate Campaign
-            </a>
+            </button>
           </div>
         </div>
       </DashboardLayout>
@@ -218,36 +218,184 @@ export default function ROIPage() {
 
         {/* Scaling Projection */}
         <div className="mt-8 bg-neutral-50 border border-neutral-200 rounded-lg p-6">
-          <h2 className="text-sm font-semibold text-neutral-900 mb-4">Scaling to 1,000 Leads/Month</h2>
+          <h2 className="text-sm font-semibold text-neutral-900 mb-4">Annual Scaling Scenarios</h2>
           
-          <div className="grid grid-cols-3 gap-6">
-            <div>
-              <div className="text-xs text-neutral-600 mb-1">Time Saved</div>
-              <div className="text-2xl font-semibold text-neutral-900">
-                {((metrics.timeSaved / metrics.totalLeads) * 1000).toFixed(0)}h
+          <div className="space-y-6">
+            {/* Current Demo Scale */}
+            <div className="pb-4 border-b border-neutral-200">
+              <div className="flex items-center justify-between mb-2">
+                <div className="text-xs font-medium text-neutral-600">CURRENT DEMO ({metrics.totalLeads} leads)</div>
+                <div className="text-xs text-neutral-500">Reference Point</div>
               </div>
-              <div className="text-xs text-neutral-500 mt-1">
-                ~{(((metrics.timeSaved / metrics.totalLeads) * 1000) / 160).toFixed(1)} FTE months
+              <div className="grid grid-cols-3 gap-4 mt-2">
+                <div>
+                  <div className="text-lg font-semibold text-neutral-900">{metrics.timeSaved.toFixed(1)}h</div>
+                  <div className="text-xs text-neutral-500">Time Saved</div>
+                </div>
+                <div>
+                  <div className="text-lg font-semibold text-neutral-900">${metrics.costSaved.toLocaleString()}</div>
+                  <div className="text-xs text-neutral-500">Cost Saved</div>
+                </div>
+                <div>
+                  <div className="text-lg font-semibold text-neutral-900">{metrics.projectedResponses}</div>
+                  <div className="text-xs text-neutral-500">Responses</div>
+                </div>
               </div>
             </div>
-            
-            <div>
-              <div className="text-xs text-neutral-600 mb-1">Cost Savings</div>
-              <div className="text-2xl font-semibold text-neutral-900">
-                ${((metrics.costSaved / metrics.totalLeads) * 1000).toLocaleString()}
+
+            {/* 100 leads/month */}
+            <div className="pb-4 border-b border-neutral-200">
+              <div className="flex items-center justify-between mb-2">
+                <div className="text-xs font-medium text-neutral-600">100 LEADS/MONTH</div>
+                <div className="text-xs text-green-600 font-medium">Starter Scale</div>
               </div>
-              <div className="text-xs text-neutral-500 mt-1">
-                per month at scale
+              <div className="grid grid-cols-4 gap-4 mt-2">
+                <div>
+                  <div className="text-lg font-semibold text-neutral-900">
+                    {((metrics.timeSaved / metrics.totalLeads) * 100 * 12).toFixed(0)}h
+                  </div>
+                  <div className="text-xs text-neutral-500">Annual Time</div>
+                </div>
+                <div>
+                  <div className="text-lg font-semibold text-neutral-900">
+                    ${((metrics.costSaved / metrics.totalLeads) * 100 * 12).toLocaleString()}
+                  </div>
+                  <div className="text-xs text-neutral-500">Annual Savings</div>
+                </div>
+                <div>
+                  <div className="text-lg font-semibold text-neutral-900">
+                    {Math.round((metrics.projectedResponses / metrics.totalLeads) * 100 * 12)}
+                  </div>
+                  <div className="text-xs text-neutral-500">Annual Responses</div>
+                </div>
+                <div>
+                  <div className="text-lg font-semibold text-neutral-900">
+                    {Math.round((metrics.projectedResponses / metrics.totalLeads) * 100 * 12 * 0.3)}
+                  </div>
+                  <div className="text-xs text-neutral-500">Meetings Booked</div>
+                </div>
               </div>
             </div>
-            
-            <div>
-              <div className="text-xs text-neutral-600 mb-1">Projected Meetings</div>
-              <div className="text-2xl font-semibold text-neutral-900">
-                {Math.round((metrics.projectedResponses / metrics.totalLeads) * 1000 * 0.3)}
+
+            {/* 500 leads/month */}
+            <div className="pb-4 border-b border-neutral-200">
+              <div className="flex items-center justify-between mb-2">
+                <div className="text-xs font-medium text-neutral-600">500 LEADS/MONTH</div>
+                <div className="text-xs text-blue-600 font-medium">Growth Scale</div>
               </div>
-              <div className="text-xs text-neutral-500 mt-1">
-                30% of responses book
+              <div className="grid grid-cols-4 gap-4 mt-2">
+                <div>
+                  <div className="text-lg font-semibold text-neutral-900">
+                    {((metrics.timeSaved / metrics.totalLeads) * 500 * 12).toLocaleString()}h
+                  </div>
+                  <div className="text-xs text-neutral-500">Annual Time (~{(((metrics.timeSaved / metrics.totalLeads) * 500 * 12) / 2080).toFixed(1)} FTE)</div>
+                </div>
+                <div>
+                  <div className="text-lg font-semibold text-neutral-900">
+                    ${((metrics.costSaved / metrics.totalLeads) * 500 * 12).toLocaleString()}
+                  </div>
+                  <div className="text-xs text-neutral-500">Annual Savings</div>
+                </div>
+                <div>
+                  <div className="text-lg font-semibold text-neutral-900">
+                    {Math.round((metrics.projectedResponses / metrics.totalLeads) * 500 * 12)}
+                  </div>
+                  <div className="text-xs text-neutral-500">Annual Responses</div>
+                </div>
+                <div>
+                  <div className="text-lg font-semibold text-neutral-900">
+                    {Math.round((metrics.projectedResponses / metrics.totalLeads) * 500 * 12 * 0.3)}
+                  </div>
+                  <div className="text-xs text-neutral-500">Meetings Booked</div>
+                </div>
+              </div>
+            </div>
+
+            {/* 1000 leads/month */}
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <div className="text-xs font-medium text-neutral-600">1,000 LEADS/MONTH</div>
+                <div className="text-xs text-purple-600 font-medium">Enterprise Scale</div>
+              </div>
+              <div className="grid grid-cols-4 gap-4 mt-2">
+                <div>
+                  <div className="text-xl font-semibold text-neutral-900">
+                    {((metrics.timeSaved / metrics.totalLeads) * 1000 * 12).toLocaleString()}h
+                  </div>
+                  <div className="text-xs text-neutral-500">Annual Time (~{(((metrics.timeSaved / metrics.totalLeads) * 1000 * 12) / 2080).toFixed(1)} FTE)</div>
+                </div>
+                <div>
+                  <div className="text-xl font-semibold text-neutral-900">
+                    ${((metrics.costSaved / metrics.totalLeads) * 1000 * 12).toLocaleString()}
+                  </div>
+                  <div className="text-xs text-neutral-500">Annual Savings</div>
+                </div>
+                <div>
+                  <div className="text-xl font-semibold text-neutral-900">
+                    {Math.round((metrics.projectedResponses / metrics.totalLeads) * 1000 * 12)}
+                  </div>
+                  <div className="text-xs text-neutral-500">Annual Responses</div>
+                </div>
+                <div>
+                  <div className="text-xl font-semibold text-neutral-900">
+                    {Math.round((metrics.projectedResponses / metrics.totalLeads) * 1000 * 12 * 0.3)}
+                  </div>
+                  <div className="text-xs text-neutral-500">Meetings Booked</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Investment vs Return */}
+        <div className="mt-8 bg-white border-2 border-neutral-900 rounded-lg p-6">
+          <h2 className="text-sm font-semibold text-neutral-900 mb-4">Investment Analysis (Year 1)</h2>
+          
+          <div className="space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-neutral-200">
+              <div>
+                <div className="text-sm font-medium text-neutral-900">Setup + Implementation</div>
+                <div className="text-xs text-neutral-500">One-time engineering & integration</div>
+              </div>
+              <div className="text-right">
+                <div className="text-lg font-semibold text-neutral-900">$8,000</div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pb-3 border-b border-neutral-200">
+              <div>
+                <div className="text-sm font-medium text-neutral-900">Monthly Platform Fee</div>
+                <div className="text-xs text-neutral-500">API costs, hosting, support (×12)</div>
+              </div>
+              <div className="text-right">
+                <div className="text-lg font-semibold text-neutral-900">$12,000</div>
+                <div className="text-xs text-neutral-500">$1,000/month</div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pb-3 border-b border-neutral-200">
+              <div>
+                <div className="text-sm font-medium text-neutral-900">Total Year 1 Investment</div>
+              </div>
+              <div className="text-right">
+                <div className="text-xl font-semibold text-neutral-900">$20,000</div>
+              </div>
+            </div>
+
+            <div className="pt-3 bg-green-50 -mx-6 px-6 -mb-6 pb-6 rounded-b-lg">
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-sm font-medium text-green-900">Year 1 ROI (500 leads/month)</div>
+                  <div className="text-xs text-green-700">Net savings after investment</div>
+                </div>
+                <div className="text-right">
+                  <div className="text-2xl font-semibold text-green-900">
+                    ${(((metrics.costSaved / metrics.totalLeads) * 500 * 12) - 20000).toLocaleString()}
+                  </div>
+                  <div className="text-xs text-green-700">
+                    {(((((metrics.costSaved / metrics.totalLeads) * 500 * 12) - 20000) / 20000) * 100).toFixed(0)}% return
+                  </div>
+                </div>
               </div>
             </div>
           </div>
