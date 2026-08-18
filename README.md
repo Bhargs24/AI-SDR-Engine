@@ -1,89 +1,34 @@
-# AI SDR Engine - Enterprise Lead Automation
+# AI SDR Engine
 
-AI-powered outbound sales automation that replaces 2.8 FTEs and cuts cost-per-meeting by 80%.
+**Turn an ICP into enriched leads and personalized outreach, on autopilot.**
 
-## What It Does
-- **ICP → Campaign in 3 minutes:** Define ideal customer profile, get 30 personalized messages (email + LinkedIn)
-- **Quality at scale:** 85-95% quality scores with algorithmic checks (company facts, CTAs, length, tone)
-- **Proven ROI:** 98% cost savings vs manual SDR work ($161 → $3.50 per batch)
-- **Live integrations:** Hunter.io email verification, Resend email sending, OpenAI GPT-4 generation
+An AI sales-development engine that takes an ideal-customer profile, sources and enriches matching leads, writes a personalized message for each one with an LLM, runs it through a quality and compliance check, and sends it. It replaces the manual grind of a human SDR: research, list-building, writing, and follow-up.
 
-## Quick Start
+![Architecture](architecture.png)
+
+## What's in this repo
+
+A working demo of the core loop, built as a Next.js dashboard:
+
+- **Lead management** — an ICP-driven lead feed and lead table backed by Prisma and Postgres.
+- **AI campaign generation** — a personalized message per lead via OpenAI, with one-click regeneration.
+- **Enrichment** — fills in lead records before outreach.
+- **Sending** — dispatches through Resend.
+- **ROI view** — models the time and cost saved versus doing it by hand.
+
+The diagram above is the full production architecture the demo is built toward: n8n workflow orchestration, BullMQ worker pools with a dead-letter retry queue, lead sourcing (Apollo, ZoomInfo, LinkedIn), enrichment (Clearbit, Hunter), CRM sync (Salesforce, HubSpot, Pipedrive), and Prometheus/Grafana monitoring.
+
+## Stack
+
+Next.js 16 · React 19 · TypeScript · Prisma · PostgreSQL · OpenAI · Resend · Tailwind · Zod
+
+## Run it
+
 ```bash
 cd app
 npm install
-cp .env.example .env
-# Add OPENAI_API_KEY to .env (required)
-# Add RESEND_API_KEY for live email demo (optional)
-# Add HUNTER_API_KEY for live enrichment (optional)
-npx prisma migrate dev
-npm run dev
-# Open http://localhost:3000
+npm run db:reset   # set up the database and seed demo data
+npm run dev        # http://localhost:3000
 ```
 
-## Demo Features
-
-### ✅ What Works Right Now
-- **Personalization Engine:** GPT-4 generates 6 unique variants per lead (3 email, 3 LinkedIn)
-- **Quality Scoring:** Algorithmic checks with detailed breakdowns (click any quality badge)
-- **Regenerate Messages:** Prove it's not cached - regenerate any message on demand
-- **Live Email Sending:** Send test emails via Resend API during demo
-- **Email Verification:** Hunter.io enrichment with confidence scores
-- **ROI Calculator:** Annual projections at 100/500/1000 leads per month scale
-- **CSV Export:** One-click export for CRM import
-- **Pre-seeded Data:** 20 leads ready for instant demos
-
-### 🎯 Perfect For Demo Calls
-- Live email send proves real integration
-- Regenerate button shows dynamic generation
-- Quality tooltips explain the "why" behind scores
-- Annual ROI projections close the business case
-- Cached mode = fast, reliable demos (no API failures)
-
-## Tech Stack
-- **Frontend:** Next.js 14, React, Tailwind CSS, TypeScript
-- **Backend:** Next.js API routes, Prisma ORM
-- **Database:** SQLite (dev) / PostgreSQL (prod)
-- **AI:** OpenAI GPT-4o-mini
-- **Integrations:** Resend (email), Hunter.io (enrichment)
-
-## Documentation
-
-**→ [START_HERE.md](START_HERE.md)** - Technical setup, system overview, key numbers  
-**→ [SALES_SCRIPTS.md](SALES_SCRIPTS.md)** - Video script, outreach, demo flow, objection handling
-
-## Pricing & Business Model
-
-**Target Customer:** B2B companies with 3-10 SDRs spending $250+/meeting
-
-**Pricing:**
-- $8,000 setup (integration + pilot)
-- $1,000/month platform fee
-- 10x ROI by month 3
-
-**Key Metrics:**
-- 3 min: 5 leads → 30 messages
-- 85-95%: Quality score average
-- 98%: Cost reduction vs manual
-- 2.8 FTE: Replacement value at 1,000 leads/month
-
-## Demo Data
-Includes pre-seeded leads:
-- 10 B2B SaaS companies (VPs of Sales, Head of Growth)
-- 10 Agency/Consulting leads (Founders, Managing Partners)
-
-## Development
-
-```bash
-# Reset database & reseed
-npm run db:reset
-
-# View database
-npm run db:studio
-
-# Check for errors
-npm run lint
-```
-
-## License
-Private - Portfolio project for high-ticket client acquisition
+Set `OPENAI_API_KEY`, `RESEND_API_KEY`, and `DATABASE_URL` in `.env`.
