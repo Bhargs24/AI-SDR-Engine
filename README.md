@@ -10,11 +10,11 @@ An AI sales-development engine that takes an ideal-customer profile, sources and
 
 A working demo of the core loop, built as a Next.js dashboard:
 
-- **Lead management** — an ICP-driven lead feed and lead table backed by Prisma and Postgres.
-- **AI campaign generation** — a personalized message per lead via OpenAI, with one-click regeneration.
-- **Enrichment** — fills in lead records before outreach.
-- **Sending** — dispatches through Resend.
-- **ROI view** — models the time and cost saved versus doing it by hand.
+- **Lead management.** An ICP-driven lead feed and lead table backed by Prisma and Postgres.
+- **AI campaign generation.** A personalized message per lead via OpenAI, with one-click regeneration.
+- **Enrichment.** Fills in lead records before outreach.
+- **Sending.** Dispatches through Resend.
+- **ROI view.** Models the time and cost saved versus doing it by hand.
 
 The diagram above is the full production architecture the demo is built toward: n8n workflow orchestration, BullMQ worker pools with a dead-letter retry queue, lead sourcing (Apollo, ZoomInfo, LinkedIn), enrichment (Clearbit, Hunter), CRM sync (Salesforce, HubSpot, Pipedrive), and Prometheus/Grafana monitoring.
 
